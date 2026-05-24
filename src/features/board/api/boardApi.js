@@ -27,21 +27,20 @@ export const boardApi = {
       .single();
 
     if (error) throw error;
+
     return data;
   },
 
   // Create a new board
-  createBoard: async (title) => {
+  createBoard: async (newBoard) => {
+    console.log(newBoard);
     const { data, error } = await supabase
       .from("boards")
-      .insert({
-        title: title,
-        background_color: "#3b82f6", // default color
-      })
+      .insert([newBoard])
       .select()
       .single();
 
-    if (error) throw error;
+    if (error) throw new Error(error.message);
     return data;
   },
 
@@ -60,6 +59,7 @@ export const boardApi = {
 
   // Delete board
   deleteBoard: async (boardId) => {
+    console.log(boardId);
     const { error } = await supabase.from("boards").delete().eq("id", boardId);
 
     if (error) throw error;

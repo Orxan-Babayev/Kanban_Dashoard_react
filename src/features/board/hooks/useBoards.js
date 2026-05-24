@@ -13,7 +13,7 @@ export const useBoards = () => {
 export const useBoard = (boardId) => {
   return useQuery({
     queryKey: ["board".boardId],
-    queryFn: () => boardApi.getBoardByIp(boardId),
+    queryFn: () => boardApi.getBoardById(boardId),
     enabled: !!boardId,
   });
 };
@@ -35,12 +35,11 @@ export const useCreateBoard = () => {
   });
 };
 
-export const useUpdateBoard = () => {
+export const useUpdateBoard = (boardId) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ boardId, updates }) =>
-      boardApi.updateBoard(boardId, updates),
+    mutationFn: (updates) => boardApi.updateBoard(boardId, updates),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["boards"] });
       toast.success("Project updated");

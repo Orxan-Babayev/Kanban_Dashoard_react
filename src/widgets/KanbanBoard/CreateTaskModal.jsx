@@ -42,8 +42,6 @@ const CreateTaskModal = ({ isOpen, onClose, columnId, boardId }) => {
       column_id: columnId,
     };
 
-    console.log(columnId);
-
     createTaskMutation.mutate(taskData, {
       onSuccess: () => {
         reset();

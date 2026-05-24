@@ -62,7 +62,7 @@ export const taskApi = {
   },
 
   createTask: async (taskData, boardId) => {
-    console.log(taskData);
+    
     const { data, error } = await supabase
       .from("tasks")
       .insert([

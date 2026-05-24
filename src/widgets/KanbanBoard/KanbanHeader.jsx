@@ -4,6 +4,7 @@ import InviteModal from "./InviteModal";
 import { useBoardMember } from "../../features/kanban/useBoardMember";
 import { useUpdateMemberRole } from "../../features/kanban/useUpdateMemberRole";
 import { useRemoveMember } from "../../features/kanban/useRemoveMember";
+import { useSearchParams } from "react-router-dom";
 
 function KanbanHeader({ boardId }) {
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
@@ -11,10 +12,28 @@ function KanbanHeader({ boardId }) {
   const { mutate: updateRole, isPending } = useUpdateMemberRole();
   const { mutate: removeMember, isPending: isRemoving } =
     useRemoveMember(boardId);
+  const [searchParams, setSerchParams] = useSearchParams();
+  console.log(searchParams);
   console.log(members);
 
+  const searchTerm = searchParams.get("search") || "";
+  const priorityFilter = searchParams.get("priority") || "all";
+  const assigneeFilter = searchParams.get("assignee") || "all";
+  console.log(assigneeFilter);
+
+  const updateFilter = (key, value) => {
+    const newParams = new URLSearchParams(searchParams);
+    console.log(newParams);
+    if (value && value !== "all") {
+      newParams.set(key, value);
+      console.log(newParams);
+    } else {
+      newParams.delete(key);
+    }
+    setSerchParams(newParams);
+  };
+
   const handleRemove = (member) => {
-    console.log(member);
     if (
       window.confirm(
         `${member.profiles?.full_name || member.profiles?.email} adlı istifadeçini silmek istediyinize əminsiniz?`,
@@ -79,14 +98,41 @@ function KanbanHeader({ boardId }) {
           })}
         </ul>
         {/* Search Input */}
-        <div className="relative w-80">
-          <Search className="absolute left-4 top-3 text-gray-400" size={20} />
-          <input
-            type="text"
-            placeholder="Task və ya üzv axtar..."
-            className="w-full pl-11 pr-4 py-3 bg-white border border-gray-300 rounded-2xl focus:outline-none focus:border-blue-500 text-sm"
-          />
+        <div className="flex gap-4">
+          <div className="relative w-80">
+            <Search className="absolute left-4 top-3 text-gray-400" size={20} />
+            <input
+              type="text"
+              placeholder="Task və ya üzv axtar..."
+              className="w-full pl-11 pr-4 py-3 bg-white border border-gray-300 rounded-2xl focus:outline-none focus:border-blue-500 text-sm"
+              onChange={(e) => updateFilter("search", e.target.value)}
+              value={searchTerm}
+            />
+          </div>
+          <select
+            onChange={(e) => updateFilter("priority", e.target.value)}
+            className="px-3 py-2 rounded bg-gray-700 text-white cursor-pointer"
+            value={priorityFilter}
+          >
+            <option value="all">All</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select
+            onChange={(e) => updateFilter("assignee", e.target.value)}
+            className="px-3 py-2 rounded bg-gray-700 text-white cursor-pointer"
+            value={assigneeFilter}
+          >
+            <option value="all"> Butun uzvler</option>
+            {members.map((member) => (
+              <option key={member.id} value={member.profiles.id}>
+                {member.profiles.full_name}
+              </option>
+            ))}
+          </select>
         </div>
+
         {/* Members Avatars */}
         {/* <BoardMembersList boardId={boardId} /> */}
 

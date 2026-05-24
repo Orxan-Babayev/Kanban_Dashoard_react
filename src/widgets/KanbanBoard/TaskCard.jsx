@@ -7,17 +7,22 @@ import {
   AlertCircle,
   ChevronDown,
   ChevronUp,
+  MessageSquare,
 } from "lucide-react";
 import { useState } from "react";
 import { subtaskModel } from "../../entities/task/taskModel";
 import { useToggleSubtask } from "../../features/kanban/useToggleSubtask";
 import { useAddSubtask } from "../../features/kanban/useAddSubtask";
+import Comments from "./Comments";
+import { useComments } from "../../features/kanban/useComments";
 
-const TaskCard = ({ task, assignee, onEdit }) => {
+const TaskCard = ({ task, assignee, onEdit, onOpenComment }) => {
   const [showSubtasks, setShowSubtasks] = useState(false);
   const [newSubtaskTitle, setNewSubtaskTitle] = useState("");
   const toggleSubtask = useToggleSubtask();
   const addSubtask = useAddSubtask();
+  const { data: comments, isloading } = useComments(task.id);
+  console.log(comments);
 
   const {
     attributes,
@@ -137,6 +142,21 @@ const TaskCard = ({ task, assignee, onEdit }) => {
               <span className="text-[10px]">({progress}%)</span>
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+
+              onOpenComment(task.id);
+            }}
+            className="flex items-center gap-1.5 text-gray-400 hover:text-blue-600 transition-colors relative z-100"
+            title="Comments"
+          >
+            <MessageSquare size={14} />
+            <span> {comments?.length || 0} </span>
+          </button>
         </div>
 
         {/* Assignee */}
