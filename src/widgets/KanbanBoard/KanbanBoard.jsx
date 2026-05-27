@@ -16,6 +16,7 @@ import { useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 import AddNewColumn from "./AddNewColumn";
 import Comments from "./Comments";
+import { TaskDetailModal } from "./TaskDetailModal";
 
 const KanbanBoard = ({ boardId }) => {
   const { tasks, isLoading, updateTaskStatus } = useKanban(boardId);
@@ -28,6 +29,7 @@ const KanbanBoard = ({ boardId }) => {
   const [searchParams] = useSearchParams();
   const [openComment, setOpenComment] = useState(false);
   const [taskComment, setTaskComment] = useState(null);
+  const [selectedTask, setSelectedTask] = useState(null);
 
   const search = searchParams.get("search")?.toLowerCase() || "";
   const priority = searchParams.get("priority") || "all";
@@ -121,6 +123,7 @@ const KanbanBoard = ({ boardId }) => {
                 onAddTask={openCreateModal}
                 onEditTask={openEditModal}
                 onOpenComment={openCommentModal}
+                onOpenTaskDetail={setSelectedTask}
               />
             ))}
             <AddNewColumn boardId={boardId} />
@@ -146,6 +149,13 @@ const KanbanBoard = ({ boardId }) => {
         onClose={() => setIsEditModalOpen(false)}
         task={taskToEdit}
       />
+
+      {selectedTask && (
+        <TaskDetailModal
+          task={selectedTask}
+          onClose={() => setSelectedTask(null)}
+        />
+      )}
     </div>
   );
 };

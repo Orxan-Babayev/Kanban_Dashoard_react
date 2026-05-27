@@ -20,6 +20,7 @@ const Column = ({
   onEditTask,
   boardId,
   onOpenComment,
+  onOpenTaskDetail,
 }) => {
   const { setNodeRef } = useDroppable({ id }); // Bu hook-u çağırın
 
@@ -105,6 +106,7 @@ const Column = ({
               assignee={task.assignee}
               onEdit={onEditTask}
               onOpenComment={onOpenComment}
+              onOpenTaskDetail={onOpenTaskDetail}
             />
           ))}
         </div>

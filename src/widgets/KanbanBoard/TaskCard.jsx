@@ -16,7 +16,13 @@ import { useAddSubtask } from "../../features/kanban/useAddSubtask";
 import Comments from "./Comments";
 import { useComments } from "../../features/kanban/useComments";
 
-const TaskCard = ({ task, assignee, onEdit, onOpenComment }) => {
+const TaskCard = ({
+  task,
+  assignee,
+  onEdit,
+  onOpenComment,
+  onOpenTaskDetail,
+}) => {
   const [showSubtasks, setShowSubtasks] = useState(false);
   const [newSubtaskTitle, setNewSubtaskTitle] = useState("");
   const toggleSubtask = useToggleSubtask();
@@ -78,6 +84,7 @@ const TaskCard = ({ task, assignee, onEdit, onOpenComment }) => {
 
   return (
     <div
+      onClick={() => onOpenTaskDetail(task)}
       ref={setNodeRef}
       style={style}
       {...attributes}
