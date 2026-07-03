@@ -1,5 +1,5 @@
 import React from "react";
-import KanbanBoard from "../../widgets/KanbanBoard/KanbanBoard";
+import { KanbanBoard } from "../../features/kanban";
 import { useParams } from "react-router-dom";
 
 const BoardPage = () => {

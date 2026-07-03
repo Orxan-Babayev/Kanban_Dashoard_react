@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import { useAuthInitializer } from "../entities/user/model/hooks/useAuthInitializer";
+import { useAuthInitializer } from "../features/auth";
 import { router } from "./router";
 import { RouterProvider } from "react-router-dom";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";

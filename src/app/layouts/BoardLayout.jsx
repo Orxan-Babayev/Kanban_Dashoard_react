@@ -2,16 +2,39 @@ import React, { useState } from "react";
 import { NavLink, Outlet, useParams } from "react-router-dom";
 import BoardPage from "../../pages/Board/BoardPage";
 import { Settings } from "lucide-react";
-import SettingModal from "../../widgets/KanbanBoard/SettingModal";
+import { SettingModal, useBoard } from "../../features/board";
+import { InviteModal, useBoardMember } from "../../features/board";
+import { BoardHeader } from "../../features/board";
 
 export const BoardLayout = () => {
   const { boardId } = useParams();
   const [settingModal, setSettingModal] = useState(false);
+  const {
+    data: members = [],
+    isLoading: isMemberLoading,
+    error: memberError,
+  } = useBoardMember(boardId);
+  const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+
+  const {
+    data: board = {},
+    isLoading: isBoardLoading,
+    error: boardError,
+  } = useBoard(boardId);
+
   return (
     <div className="board-container">
+      <BoardHeader
+        boardId={boardId}
+        board={board}
+        isBoardLoading={isBoardLoading}
+        members={members}
+        isLoading={isMemberLoading}
+        onClickInvite={() => setIsInviteModalOpen(true)}
+      />
       {/* Board-a məxsus alt naviqasiya (Tablar) */}
-      <div className="board-tabs flex justify-between border-b mb-4">
-        <div className="board-tabs flex gap-4 border-b mb-4">
+      <div className="board-tabs flex justify-between mb-6 px-6">
+        <div className=" flex gap-6  ">
           <NavLink
             to={`/board/${boardId}/kanban`}
             className={({ isActive }) =>
@@ -40,9 +63,23 @@ export const BoardLayout = () => {
         boardId={boardId}
       />
 
+      <InviteModal
+        isOpen={isInviteModalOpen}
+        onClose={() => setIsInviteModalOpen(false)}
+        boardId={boardId}
+      />
+
       {/* KanbanBoard və ya DashboardPage buraya gələcək */}
       <div className="board-content">
-        <Outlet context={{ boardId }} />
+        <Outlet
+          context={{
+            boardId,
+            members,
+            board,
+            isBoardLoading,
+            isMemberLoading,
+          }}
+        />
       </div>
     </div>
   );

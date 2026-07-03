@@ -1,22 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
-import { useGetUser } from "../../entities/user/model/hooks/useGetUser";
-import { boardapi } from "../../entities/board/api";
+import { useGetUser } from "../../features/auth";
+import { boardApi } from "../../features/board";
 import { Link } from "react-router-dom";
-import { CreateBoardModal } from "../../widgets/KanbanBoard/CreateBoardModal";
+import { CreateBoardModal } from "../../features/board";
 
 function Home() {
-  const { userId } = useGetUser();
+  const { userId, userData } = useGetUser();
   const {
     data: boards,
     isLoading,
     error,
   } = useQuery({
     queryKey: ["boards"],
-    queryFn: () => boardapi.getAllMyBoards(userId),
+    queryFn: () => boardApi.getAllMyBoards(userId),
     enabled: !!userId,
   });
-  console.log(boards);
+  console.log(boards, userId, userData);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (isLoading) return <div>Yüklənir...</div>;

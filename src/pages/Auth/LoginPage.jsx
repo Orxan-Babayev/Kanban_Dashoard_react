@@ -1,14 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { supabase } from "../../shared/api/supabase";
+import { supabase } from "../../shared";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-
-import { loginSchema } from "../../features/auth/model/loginSchema";
+import { loginSchema } from "../../features/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDispatch } from "react-redux";
-import { setAuth } from "../../entities/user/model/slice";
+import { setAuth } from "../../features/auth";
 
 export const LoginPage = () => {
   const dispatch = useDispatch();

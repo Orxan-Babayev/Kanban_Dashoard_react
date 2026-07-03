@@ -2,10 +2,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { boardApi } from "../api/boardApi";
 import { toast } from "sonner";
 
-export const useBoards = () => {
+export const useBoards = (userId) => {
   return useQuery({
-    queryKey: ["boards"],
-    queryFn: boardApi.getBoards,
+    queryKey: ["boards", userId],
+    queryFn: () => boardApi.getAllMyBoards(userId),
+    enabled: !!userId,
     staleTime: 1000 * 6,
   });
 };

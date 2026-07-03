@@ -1,26 +1,24 @@
 import { Outlet } from "react-router-dom";
-import { Header } from "../../widgets/Header"; // Header də həmçinin
-import { Sidebar } from "../../widgets/Sidebar";
+import { Sidebar } from "../../features/sidebar";
+import { Notifications, useNotifications } from "../../features/notifications";
 
 export const AppLayout = () => {
+  const unreadCount = useNotifications();
   return (
-    <div className="app-layout">
+    <div className="flex w-screen h-screen bg-zinc-950 text-white overflow-hidden">
       {/* 1. Sol tərəfdə sabit Sidebar */}
-      <aside className="sidebar-wrapper">
-        <Sidebar />
-      </aside>
+
+      <Sidebar
+        unreadCount={unreadCount}
+        notificationDrawerSlot={<Notifications />}
+      />
 
       {/* 2. Sağ tərəfdəki əsas hissə */}
-      <div className="main-wrapper">
-        <header className="header-wrapper">
-          <Header />
-        </header>
 
-        <main className="content-area">
-          {/* Bura dinamik olaraq Dashboard və ya Board gələcək */}
-          <Outlet />
-        </main>
-      </div>
+      <main className="flex-1 h-screen overflow-y-auto bg-zinc-950">
+        {/* Bura dinamik olaraq Dashboard və ya Board gələcək */}
+        <Outlet />
+      </main>
     </div>
   );
 };

@@ -159,12 +159,9 @@
 // };
 
 // pages/Dashboard/DashboardPage.js
-import { useDashboardStats } from "../../features/board/hooks/useDashboardStats";
-import {
-  useBoards,
-  useCreateBoard,
-} from "../../features/board/hooks/useBoards";
-import { useAuth } from "../../entities/user/model/hooks/useAuth";
+import { useDashboardStats } from "../../features/dashBoard";
+import { useBoards, useCreateBoard } from "../../features/board";
+import { useAuth } from "../../features/auth";
 import { toast } from "sonner";
 
 export const DashboardPage = () => {

@@ -1,12 +1,12 @@
-import { supabase } from "../../../shared/api/supabase";
+import { supabase } from "../../../shared";
 
 export const boardApi = {
-  // Get all boards for the current user
-  getBoards: async () => {
+  getAllMyBoards: async (userId) => {
     const { data, error } = await supabase
       .from("boards")
-      .select("*")
-      .order("updated_at", { ascending: false });
+      .select("*") // Əgər RLS yoxdursa, userId ilə filtrləyirik
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
 
     if (error) throw error;
     return data;
@@ -27,7 +27,7 @@ export const boardApi = {
       .single();
 
     if (error) throw error;
-
+    console.log(data);
     return data;
   },
 

@@ -2,11 +2,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { registerSchema } from "../../features/auth/model/registerSchema";
-import { supabase } from "../../shared/api/supabase";
+import { registerSchema } from "../../features/auth";
+import { supabase } from "../../shared";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { setAuth } from "../../entities/user/model/slice";
+import { setAuth } from "../../features/auth";
 import { toast } from "sonner";
 
 export const RegisterPage = () => {
